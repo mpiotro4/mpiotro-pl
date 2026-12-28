@@ -22,8 +22,14 @@
     &:hover {
         border-color: $color-border-light;
 
-        .post-card-image img {
-            transform: scale(1.05);
+        .post-card-image {
+            border-color: $color-border;
+            box-shadow: $shadow-hover, $shadow-glow;
+
+            img {
+                filter: none;
+                transform: scale(1.03);
+            }
         }
     }
 
@@ -31,12 +37,12 @@
         margin: 16px 0;
     }
 
-    // Card variant with a hero image filling the right side
-    // (padding: 0 overrides the generic `article` rule so the image
-    // can reach flush to every edge of the card)
+    // Card variant with a framed screenshot on the right
+    // (padding: 0 overrides the generic `article` rule, the content
+    // and the frame bring their own spacing)
     &.has-image {
         display: flex;
-        align-items: stretch;
+        align-items: center;
         padding: 0;
 
         @include mobile {
@@ -78,45 +84,77 @@
     }
 }
 
-// Hero image on the right of a card, filling its full height
+// Screenshot on the right of a card, framed like a terminal window.
+// The image keeps its own aspect ratio, so nothing gets cropped.
 .post-card-image {
-    flex: 0 0 280px;
-    position: relative;
+    flex: 0 0 40%;
+    max-width: 440px;
+    margin-right: 24px;
     overflow: hidden;
+    background: $color-bg-darker;
+    text-decoration: none;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-l;
+    box-shadow: $shadow-default;
+    transition: border-color $transition-default, box-shadow $transition-default;
 
     @include tablet {
-        flex-basis: 220px;
+        flex-basis: 36%;
+        margin-right: 16px;
     }
 
+    // On narrow screens the window sits above the title
     @include mobile {
-        flex-basis: auto;
-        width: 100%;
-        height: 200px;
+        order: -1;
+        align-self: stretch;
+        max-width: none;
+        margin: 16px 16px 0;
     }
 
     img {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+        height: auto;
         display: block;
-        transition: transform $transition-transform;
+        filter: brightness(0.9);
+        transition: transform $transition-transform, filter $transition-default;
     }
+}
 
-    // Fade the image into the card background instead of a hard seam
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 45%;
-        background: linear-gradient(to right, $color-bg-dark, transparent);
-        pointer-events: none;
+.window-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: $color-overlay-light;
+    border-bottom: 1px solid $color-border-lighter;
+}
 
-        @include mobile {
-            display: none;
-        }
+.window-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-border;
+
+    &:last-of-type {
+        background: $color-primary-light;
     }
+}
+
+.window-title {
+    min-width: 0;
+    margin-left: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11px;
+    color: $color-text-dimmer;
+}
+
+.window-screen {
+    display: block;
+    overflow: hidden;
 }
 
 .post-meta {

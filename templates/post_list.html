@@ -55,9 +55,17 @@
                 </a>
             </div>
             {% if item.image %}
-            <div class="post-card-image">
-                <img src="{{ item.image | static_url }}" alt="{{ localize(item, 'title', lang) }}" loading="lazy">
-            </div>
+            <a href="{{ url_for(item_endpoint, slug=item.slug) }}" class="post-card-image" tabindex="-1">
+                <span class="window-bar" aria-hidden="true">
+                    <span class="window-dot"></span>
+                    <span class="window-dot"></span>
+                    <span class="window-dot"></span>
+                    <span class="window-title">~/{{ item.slug }}</span>
+                </span>
+                <span class="window-screen">
+                    <img src="{{ item.image | static_url }}" alt="{{ localize(item, 'title', lang) }}" loading="lazy">
+                </span>
+            </a>
             {% endif %}
         </article>
         {% endfor %}
