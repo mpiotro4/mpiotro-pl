@@ -15,6 +15,7 @@ description_en: "A practical guide to tokenizers in large language models. Compa
 
 Tokenizer to jeden z najważniejszych, choć często pomijanych komponentów każdego dużego modelu językowego. Jego wybór ma bezpośredni wpływ na wydajność modelu, jakość wyników oraz efektywność przetwarzania tekstu.
 W tym artykule:
+
 - Przyjrzymy się praktycznemu działaniu różnych tokenizerów
 - Porównamy ich zachowanie na tekstach wielojęzycznych, emoji i kodzie
 - Zbudujemy własny, prosty tokenizer od podstaw
@@ -121,6 +122,7 @@ Vocab length: 28996
 [CLS] English and CA ##PI ##TA ##L ##I ##Z ##AT ##ION [UNK] [UNK] [UNK] show _ token ##s F ##als ##e None el ##if = = > = else : two ta ##bs : " " Three ta ##bs : " " 12 . 0 * 50 = 600 P ##rz ##yk ##ła ##do ##we z ##dan ##ie w j ##ę ##zy ##ku p ##ols ##kim , ż ##ó ##ł ##ć [SEP]
 ```
 **Obserwacje:**
+
 - Wykorzystanie prefiksu `##` do oznaczenia sub-tokenów (WordPiece)
 - Słowa wielosylabowe zostały rozbite na liczne tokeny
 - Brak wsparcia dla emoji → tokeny `[UNK]`
@@ -135,6 +137,7 @@ ocab length: 30522
 [CLS] english and capital ##ization [UNK] [UNK] [UNK] show _ token ##s false none eli ##f = = > = else : two tab ##s : " " three tab ##s : " " 12 . 0 * 50 = 600 pr ##zy ##k ##ła ##do ##we z ##dan ##ie w je ##zy ##ku pol ##ski ##m , z ##o ##ł ##c [SEP]
 ```
 **Obserwacje:**
+
 - Całkowita utrata informacji o wielkości liter
 - Nieznacznie większy słownik niż wersja *cased*
 - Podobne problemy z reprezentacją znaków specjalnych, ponadto utrata części informacji (ż -> z)
@@ -153,6 +156,7 @@ Vocab length: 100263
  Pr zy k ł adow e  zd anie  w  j ę zy ku  pol sk im ,  ż ół ć 
 ```
 **Obserwacje:**
+
 - Znacząco większy słownik umożliwia bardziej efektywną tokenizację, nie ma tak dużej ilości tokenów dla wielosylabowych słów
 - Lepsza obsługa białych znaków i struktury kodu
 - Umiarkowane wsparcie dla języka polskiego, dalej rozbija polskie słowa na wiele tokenów
@@ -173,6 +177,7 @@ Vocab length: 50257
  Pr zyk ł adow e  z dan ie  w  j � � zy ku  pol sk im ,  � � ó ł ć 
 ```
 **Obserwacje:**
+
 - Znacząca degradacja reprezentacji znaków Unicode
 - Nieprecyzyjna obsługa sekwencji białych znaków
 - Brak obsługi części polskich znaków
@@ -186,6 +191,7 @@ Vocab length: 32100
 English and CA PI TAL IZ ATION  <unk>  <unk>  <unk> show _ to ken s Fal s e None  e l if = = > = else : two tab s : " " Three tab s : " " 12. 0 * 50 = 600 Pr zy k <unk> a dow e  z d ani e  w  j <unk> zy ku  pol s kim ,  <unk> ó <unk>  </s>
 ```
 **Obserwacje:**
+
 - Token `</s>` jako marker końca sekwencji (charakterystyczny dla T5)
 - `<unk>` dla znaków spoza słownika
 - Ograniczona efektywność dla tekstów wielojęzycznych
@@ -206,6 +212,7 @@ Vocab length: 49152
 ```
 
 **Obserwacje:**
+
 - Precyzyjna obsługa składni programistycznej (operatory, słowa kluczowe)
 - Atomizacja cyfr w wyrażeniach numerycznych
 - Rozsądna reprezentacja polskich znaków diakrytycznych
@@ -221,6 +228,7 @@ Vocab length: 250002
 <s> English and CAP ITA LIZA TION  🎵  <unk>  鸟 show _ tok ens Fal se No ne el if  == > = else : two tab s : " " Three tab s : " " 1 2.0 * 50 = 600 Przy kład owe z danie w język u polskim ,  żół ć </s> 
 ```
 **Obserwacje:**
+
 - **Najlepsze wsparcie dla języka polskiego** wśród wszystkich testowanych modeli, najpewniej za sprawą największego słownika
 - Rozpoznawanie emoji muzycznej 🎵 i chińskiego znaku 鸟
 - Minimalna fragmentacja słów w języku polskim
@@ -300,6 +308,7 @@ I to wszystko! Tak prosty tokenizer na pewno nie pozwoli na skonstruowanie zaawa
 
 Tokenizer to często niedoceniany, ale kluczowy element każdego LLM. Jak pokazują powyższe porównania, różnice między tokenizerami mogą być znaczące - szczególnie przy pracy z językami innymi niż angielski, znakami specjalnymi czy kodem źródłowym.
 Wybór tokenizera ma bezpośredni wpływ na:
+
 - **Efektywność** - mniej tokenów = szybsze przetwarzanie i niższe koszty API
 - **Jakość** - lepsza reprezentacja = lepsze zrozumienie kontekstu przez model
 - **Uniwersalność** - wsparcie dla różnych języków i formatów tekstu
@@ -320,6 +329,7 @@ Warto eksperymentować z różnymi modelami i tokenizerami, aby znaleźć optyma
 
 A tokenizer is one of the most important, yet often overlooked, components of every large language model. Its choice has a direct impact on model performance, output quality, and text processing efficiency.
 In this article:
+
 - We'll look at the practical behavior of different tokenizers
 - We'll compare their behavior on multilingual texts, emoji, and code
 - We'll build our own simple tokenizer from scratch
@@ -427,6 +437,7 @@ Vocab length: 28996
 [CLS] English and CA ##PI ##TA ##L ##I ##Z ##AT ##ION [UNK] [UNK] [UNK] show _ token ##s F ##als ##e None el ##if = = > = else : two ta ##bs : " " Three ta ##bs : " " 12 . 0 * 50 = 600 P ##rz ##yk ##ła ##do ##we z ##dan ##ie w j ##ę ##zy ##ku p ##ols ##kim , ż ##ó ##ł ##ć [SEP]
 ```
 **Observations:**
+
 - Use of the `##` prefix to mark sub-tokens (WordPiece)
 - Polysyllabic words were split into numerous tokens
 - No emoji support → `[UNK]` tokens
@@ -441,6 +452,7 @@ Vocab length: 30522
 [CLS] english and capital ##ization [UNK] [UNK] [UNK] show _ token ##s false none eli ##f = = > = else : two tab ##s : " " three tab ##s : " " 12 . 0 * 50 = 600 pr ##zy ##k ##ła ##do ##we z ##dan ##ie w je ##zy ##ku pol ##ski ##m , z ##o ##ł ##c [SEP]
 ```
 **Observations:**
+
 - Complete loss of capitalization information
 - Slightly larger vocabulary than the *cased* version
 - Similar issues with special character representation, plus loss of some information (ż -> z)
@@ -459,6 +471,7 @@ Vocab length: 100263
  Pr zy k ł adow e  zd anie  w  j ę zy ku  pol sk im ,  ż ół ć 
 ```
 **Observations:**
+
 - Significantly larger vocabulary enables more efficient tokenization with fewer tokens for polysyllabic words
 - Better handling of whitespace and code structure
 - Moderate support for Polish, still splits Polish words into many tokens
@@ -479,6 +492,7 @@ Vocab length: 50257
  Pr zyk ł adow e  z dan ie  w  j � � zy ku  pol sk im ,  � � ó ł ć 
 ```
 **Observations:**
+
 - Significant degradation of Unicode character representation
 - Imprecise handling of whitespace sequences
 - No support for some Polish characters
@@ -492,6 +506,7 @@ Vocab length: 32100
 English and CA PI TAL IZ ATION  <unk>  <unk>  <unk> show _ to ken s Fal s e None  e l if = = > = else : two tab s : " " Three tab s : " " 12. 0 * 50 = 600 Pr zy k <unk> a dow e  z d ani e  w  j <unk> zy ku  pol s kim ,  <unk> ó <unk>  </s>
 ```
 **Observations:**
+
 - `</s>` token as end-of-sequence marker (characteristic of T5)
 - `<unk>` for characters outside the vocabulary
 - Limited efficiency for multilingual texts
@@ -512,6 +527,7 @@ Vocab length: 49152
 ```
 
 **Observations:**
+
 - Precise handling of programming syntax (operators, keywords)
 - Atomization of digits in numerical expressions
 - Reasonable representation of Polish diacritic characters
@@ -527,6 +543,7 @@ Vocab length: 250002
 <s> English and CAP ITA LIZA TION  🎵  <unk>  鸟 show _ tok ens Fal se No ne el if  == > = else : two tab s : " " Three tab s : " " 1 2.0 * 50 = 600 Przy kład owe z danie w język u polskim ,  żół ć </s> 
 ```
 **Observations:**
+
 - **Best Polish language support** among all tested models, most likely due to the largest vocabulary
 - Recognition of the musical emoji 🎵 and Chinese character 鸟
 - Minimal fragmentation of Polish words
@@ -606,6 +623,7 @@ And that's it! Such a simple tokenizer certainly won't allow building an advance
 
 A tokenizer is an often underappreciated but crucial element of every LLM. As the comparisons above show, the differences between tokenizers can be significant - especially when working with languages other than English, special characters, or source code.
 The choice of tokenizer has a direct impact on:
+
 - **Efficiency** - fewer tokens = faster processing and lower API costs
 - **Quality** - better representation = better context understanding by the model
 - **Universality** - support for different languages and text formats

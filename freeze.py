@@ -30,6 +30,7 @@ os.environ.setdefault('SECRET_KEY', 'build-only-not-secret')
 
 app = create_app()
 app.config.update(
+    SITE_URL=f'{urlsplit(BASE_URL).scheme}://{urlsplit(BASE_URL).netloc}',
     FREEZER_DESTINATION=os.path.join(os.path.dirname(__file__), 'build'),
     FREEZER_BASE_URL=BASE_URL,
     FREEZER_REMOVE_EXTRA_FILES=True,
@@ -43,6 +44,7 @@ freezer = Freezer(app)
 @freezer.register_generator
 def site_urls():
     yield 'not_found_page', {}
+    yield 'not_found_page_pl', {}
     for lang in LANGUAGES:
         yield 'main.index', {'lang': lang}
         yield 'blog.index', {'lang': lang}

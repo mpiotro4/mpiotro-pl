@@ -2,6 +2,17 @@
 
 {% block title %}404 - Marcin Piotrowski{% endblock %}
 
+{% block head %}
+    <meta name="robots" content="noindex">
+    {% if current_lang == 'en' %}
+    <script>
+        if (location.pathname.startsWith({{ url_for('main.index', lang='pl') | tojson }})) {
+            location.replace({{ url_for('not_found_page_pl') | tojson }});
+        }
+    </script>
+    {% endif %}
+{% endblock %}
+
 {% block content %}
 <section>
     <div class="not-found">

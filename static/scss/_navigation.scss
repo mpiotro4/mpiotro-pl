@@ -5,15 +5,19 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+// Wraps the menu button and the menu so both stay on screen while scrolling
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
 nav {
     background: linear-gradient(135deg, rgba(100, 124, 100, 0.95) 0%, rgba(80, 104, 80, 0.95) 100%);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     text-align: center;
     padding: 6px 0;
-    position: sticky;
-    top: 0;
-    z-index: 50;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 1px 0 rgba(255, 255, 255, 0.1) inset;
     animation: navbarFade 0.4s ease forwards;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -28,6 +32,8 @@ nav {
         margin: 0;
         box-shadow: none;
         border-radius: 0;
+        max-height: calc(100vh - 52px);
+        overflow-y: auto;
 
         &.active {
             display: flex;
@@ -139,6 +145,8 @@ div.menu {
         display: block;
         cursor: pointer;
         padding: 12px;
+        border: none;
+        font-family: inherit;
         background: linear-gradient(135deg, rgba(100, 124, 100, 0.95) 0%, rgba(80, 104, 80, 0.95) 100%);
         text-align: center;
         width: 100%;

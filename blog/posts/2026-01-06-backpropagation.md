@@ -205,12 +205,14 @@ W praktyce dobór learning rate to jeden z kluczowych hiperparametrów. Nowoczes
 ### Od przykładu do sieci neuronowej
 
 W prawdziwej sieci neuronowej mamy:
+
 - Tysiące/miliony parametrów (wagi $w$ i biasy $b$)
 - Wielowarstwowy graf obliczeniowy
 - Funkcje aktywacji (ReLU, tanh, sigmoid)
 - Operacje macierzowe zamiast skalarnych
 
 Ale mechanizm jest identyczny:
+
 1. **Forward pass** — oblicz wyjście sieci i loss
 2. **Backward pass** — propaguj gradienty od loss do wszystkich wag
 3. **Update** — zaktualizuj wagi w kierunku przeciwnym do gradientu
@@ -257,6 +259,7 @@ Loss: 16.0
 Dokładnie te same wartości, które obliczyliśmy ręcznie! PyTorch wykonał za nas całą pracę: zbudował graf obliczeniowy, zapamiętał wartości pośrednie i zastosował regułę łańcuchową.
 
 **Kluczowe elementy:**
+
 - `requires_grad=True` – włącza śledzenie operacji dla danego tensora
 - `L.backward()` – uruchamia backpropagation od zmiennej `L`
 - `.grad` – zawiera obliczony gradient dla każdego parametru
@@ -479,12 +482,14 @@ Choosing the right learning rate is one of the most important hyperparameter dec
 ### From This Example to a Real Neural Network
 
 In a real network you have:
+
 - Thousands or millions of parameters (weights $w$ and biases $b$)
 - A deep, multi-layer computational graph
 - Activation functions (ReLU, tanh, sigmoid)
 - Matrix operations instead of scalars
 
 But the mechanism is identical:
+
 1. **Forward pass** — compute the network output and loss
 2. **Backward pass** — propagate gradients from the loss back to all weights
 3. **Update** — move parameters in the direction opposite to the gradient
@@ -531,6 +536,7 @@ Loss: 16.0
 Exactly the values we computed by hand! PyTorch handled everything: building the graph, caching intermediate values, and applying the chain rule.
 
 **Key elements:**
+
 - `requires_grad=True` — enables operation tracking for a tensor
 - `L.backward()` — kicks off backpropagation from `L`
 - `.grad` — holds the computed gradient for each parameter

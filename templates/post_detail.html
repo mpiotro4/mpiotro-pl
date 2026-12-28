@@ -4,6 +4,43 @@
     {{ localize(item, 'title', lang) }} - Marcin Piotrowski
 {% endblock %}
 
+{% block description %}{{ localize(item, 'description', lang) }}{% endblock %}
+
+{% block og_type %}article{% endblock %}
+
+{% block og_image %}{{ config.SITE_URL }}{{ (item.image | static_url) if item.image else url_for('static', filename='images/og.jpg') }}{% endblock %}
+
+{% block head %}
+{% if 'class="arithmatex"' in item.html_content %}
+    <!-- MathJax for mathematical notation -->
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']]
+          },
+          options: {
+            enableMenu: false
+          }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}
+{% if 'class="language-' in item.html_content %}
+    <!-- Prism.js for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if 'class="language-' in item.html_content %}
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+{% for language in prism_components(item.html_content) %}
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-{{ language }}.min.js"></script>
+{% endfor %}
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <article class="post">
 

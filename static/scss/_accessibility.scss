@@ -46,14 +46,6 @@ nav a.menu:focus-visible {
     background-color: rgba(0, 0, 0, 0.15);
 }
 
-// Focus for cards and clickable items
-.blog-card, .project-card {
-    &:focus-within {
-        outline: 2px solid $color-primary;
-        outline-offset: 2px;
-    }
-}
-
 // Reduced motion support
 @media (prefers-reduced-motion: reduce) {
     *,

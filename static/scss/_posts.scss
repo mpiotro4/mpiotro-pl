@@ -17,6 +17,8 @@
     border: 1px solid $color-border-subtle;
     overflow: hidden;
     margin: 20px 0;
+    // overrides the generic `article` padding; the content brings its own
+    padding: 0;
     @include hover-lift;
 
     &:hover {
@@ -38,12 +40,9 @@
     }
 
     // Card variant with a framed screenshot on the right
-    // (padding: 0 overrides the generic `article` rule, the content
-    // and the frame bring their own spacing)
     &.has-image {
         display: flex;
         align-items: center;
-        padding: 0;
 
         @include mobile {
             flex-direction: column;
@@ -155,19 +154,6 @@
 .window-screen {
     display: block;
     overflow: hidden;
-}
-
-.post-meta {
-    font-size: 14px;
-    color: $color-text-dim;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    i {
-        color: $color-primary;
-    }
 }
 
 // Post Card Metadata
@@ -408,6 +394,24 @@
             padding: 18px;
             margin: 20px 0;
             line-height: 1.6;
+        }
+
+        // Long URLs and identifiers may break instead of widening the page
+        overflow-wrap: break-word;
+
+        a, :not(pre) > code {
+            overflow-wrap: anywhere;
+        }
+
+        td code {
+            overflow-wrap: normal;
+        }
+
+        // Wide formulas scroll on their own
+        mjx-container[display="true"] {
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
         }
 
         // Headings
