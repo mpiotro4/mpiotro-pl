@@ -100,5 +100,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-scss.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-docker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+{# GoatCounter (cookieless visit statistics): set the site code to enable tracking. #}
+{% set goatcounter_code = '' %}
+{% if goatcounter_code %}
+<script data-goatcounter="https://{{ goatcounter_code }}.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
 </body>
 </html>
