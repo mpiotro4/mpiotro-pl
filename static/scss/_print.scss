@@ -11,9 +11,15 @@
         text-shadow: none !important;
     }
 
+    // Gradient-clipped titles would otherwise stay transparent on paper
+    header #top_title,
+    article h1,
+    .about-name {
+        -webkit-text-fill-color: black !important;
+    }
+
     // Hide navigation and interactive elements
-    nav,
-    .hamburger,
+    .site-nav,
     footer,
     .back-link,
     button {
@@ -110,7 +116,7 @@
     }
 
     // Blog post specific
-    .blog-post-content {
+    .post-content {
         border: none !important;
         padding: 0 !important;
     }

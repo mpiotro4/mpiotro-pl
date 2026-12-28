@@ -2,6 +2,7 @@ import os
 import re
 from flask import Flask, g, render_template, request, url_for
 from app.translations import DEFAULT_LANGUAGE, translations
+from app.utils import prism_components
 
 # Absolute /static/... references hardcoded in markdown content, so they can be
 # routed through url_for() (and pick up any deployment path prefix).
@@ -25,6 +26,8 @@ def create_app():
     if not secret_key:
         raise RuntimeError("SECRET_KEY environment variable is not set")
     app.secret_key = secret_key
+    # Origin used for absolute URLs (canonical, hreflang, Open Graph)
+    app.config['SITE_URL'] = 'https://mpiotro.pl'
 
     # Register blueprints
     from app.blueprints.main import main_bp
@@ -58,6 +61,12 @@ def create_app():
         """Static 404 page frozen for GitHub Pages."""
         return render_template('404.html', translations=translations[DEFAULT_LANGUAGE])
 
+    @app.route('/pl/404.html')
+    def not_found_page_pl():
+        """Polish 404; GitHub Pages only serves /404.html, which redirects here."""
+        g.lang = 'pl'
+        return render_template('404.html', translations=translations['pl'])
+
     def _alt_lang_url(lang):
         """URL of the current page in the other language."""
         target = 'en' if lang == 'pl' else 'pl'
@@ -80,6 +89,7 @@ def create_app():
         return obj.get(f'{attr}_{lang}', obj.get(f'{attr}_en', ''))
 
     app.jinja_env.globals['localize'] = localize
+    app.jinja_env.globals['prism_components'] = prism_components
 
     @app.template_filter('resolve_static')
     def resolve_static(html):

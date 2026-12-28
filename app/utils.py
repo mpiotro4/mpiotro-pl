@@ -1,4 +1,5 @@
 import datetime
+import re
 
 import markdown
 
@@ -22,6 +23,20 @@ _MARKDOWN_EXTENSION_CONFIGS = {
         'preview': False,
     },
 }
+
+
+# Prism languages that are not part of prism.min.js, mapped from fence names.
+_PRISM_COMPONENTS = {
+    'java': 'java', 'sql': 'sql', 'yaml': 'yaml', 'yml': 'yaml', 'python': 'python',
+    'bash': 'bash', 'sh': 'bash', 'json': 'json', 'scss': 'scss',
+    'docker': 'docker', 'dockerfile': 'docker', 'markdown': 'markdown', 'md': 'markdown',
+}
+
+
+def prism_components(html: str) -> list:
+    """Prism component files needed by the code blocks in rendered HTML."""
+    used = re.findall(r'class="language-([\w+-]+)"', html)
+    return sorted({_PRISM_COMPONENTS[name] for name in used if name in _PRISM_COMPONENTS})
 
 
 def parse_multilingual_content(content: str) -> tuple[str, str]:
@@ -56,8 +71,9 @@ def date_sort_key(item: dict):
 
 def render_markdown(text: str) -> str:
     """Convert markdown text to HTML with the project's standard extensions."""
-    return markdown.markdown(
+    html = markdown.markdown(
         text,
         extensions=_MARKDOWN_EXTENSIONS,
         extension_configs=_MARKDOWN_EXTENSION_CONFIGS,
     )
+    return html.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')

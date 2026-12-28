@@ -18,8 +18,7 @@ static/
 │   ├── _layout.scss    # Header & footer
 │   ├── _navigation.scss # Navigation & menu
 │   ├── _components.scss # Reusable components
-│   ├── _projects.scss  # Project section
-│   ├── _blog.scss      # Blog styles
+│   ├── _posts.scss     # Post lists and post pages
 │   └── main.scss       # Main file (imports all modules)
 └── css/                # Compiled CSS (auto-generated)
 ```

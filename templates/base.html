@@ -4,27 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Marcin Piotrowski - Software Engineer{% endblock %}</title>
+    {% if request.endpoint and not request.endpoint.startswith('not_found') %}
+    {% set page_url = config.SITE_URL ~ request.script_root ~ request.path %}
+    <meta name="description" content="{% block description %}{{ translations['description'] }}{% endblock %}">
+    <link rel="canonical" href="{{ page_url }}">
+    {% set other_url = config.SITE_URL ~ alt_lang_url %}
+    <link rel="alternate" hreflang="{{ current_lang }}" href="{{ page_url }}">
+    <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ other_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ page_url if current_lang == 'en' else other_url }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{{ self.title() | trim }}">
+    <meta property="og:description" content="{{ self.description() | trim }}">
+    <meta property="og:url" content="{{ page_url }}">
+    <meta property="og:image" content="{% block og_image %}{{ config.SITE_URL }}{{ url_for('static', filename='images/og.jpg') }}{% endblock %}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endif %}
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
           integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-    <!-- Prism.js for syntax highlighting -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-    <!-- MathJax for mathematical notation -->
-    <script>
-        MathJax = {
-          tex: {
-            inlineMath: [['\\(', '\\)']],
-            displayMath: [['\\[', '\\]']]
-          },
-          options: {
-            enableMenu: false
-          }
-        };
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    {% block head %}{% endblock %}
 </head>
 <body>
 <header>
@@ -34,8 +35,9 @@
         <div id="bottom_ttile"> software engineer</div>
     </div>
 </header>
-<div class="hamburger" onclick="toggleMenu()">☰ Menu</div>
-<nav>
+<div class="site-nav">
+<button type="button" class="hamburger" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+<nav id="menu">
     <a class="menu {% if request.endpoint == 'main.index' %}active{% endif %} first"
        href="{{ url_for('main.index') }}">{{ translations['about_me'] }}</a>
     <a class="menu {% if request.endpoint == 'projects.index' %}active{% endif %}"
@@ -47,34 +49,36 @@
         <a href="{{ alt_lang_url }}"
            class="language-toggle"
            title="Switch to English">
-            <img src="https://flagcdn.com/w20/gb.png" alt="EN" class="flag-icon"> EN
+            <img src="{{ url_for('static', filename='images/flags/gb.svg') }}" alt="" width="18" height="12" class="flag-icon"> EN
         </a>
         {% else %}
         <a href="{{ alt_lang_url }}"
            class="language-toggle"
            title="Przełącz na polski">
-            <img src="https://flagcdn.com/w20/pl.png" alt="PL" class="flag-icon"> PL
+            <img src="{{ url_for('static', filename='images/flags/pl.svg') }}" alt="" width="18" height="12" class="flag-icon"> PL
         </a>
         {% endif %}
     </div>
 </nav>
+</div>
 <div id="content">
     <div id="wrapper">
         {% block content %}{% endblock %}
     </div>
 </div>
 <footer>
-    <a href="https://github.com/mpiotro4" target="_blank"><i class="fa fa-github"></i></a> &nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="https://www.linkedin.com/in/marcin-piotrowski-a0b7951a3/" target="_blank"><i
-            class="fa fa-linkedin"></i></a>
+    <a href="https://github.com/mpiotro4" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a> &nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="https://www.linkedin.com/in/marcin-piotrowski-a0b7951a3/" target="_blank" rel="noopener noreferrer"
+       aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
     &nbsp;&nbsp;&nbsp;&nbsp;
     <a id="email-link" class="js-mail" href="#" rel="nofollow" data-e="bW9jLmtvb2x0dW9ANG9ydG9pcG0="></a>
 </footer>
 <script>
-    function toggleMenu() {
-        const nav = document.querySelector('nav');
-        nav.classList.toggle('active');
-    }
+    const menuButton = document.querySelector('.hamburger');
+    menuButton.addEventListener('click', function () {
+        const open = document.querySelector('nav').classList.toggle('active');
+        menuButton.setAttribute('aria-expanded', open);
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.js-mail').forEach(function (el) {
@@ -87,19 +91,7 @@
         });
     });
 </script>
-<!-- Prism.js core and language components -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-scss.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-docker.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+{% block scripts %}{% endblock %}
 {# GoatCounter (cookieless visit statistics): an empty site code disables tracking. #}
 {% set goatcounter_code = 'mpiotropl' %}
 {% if goatcounter_code %}

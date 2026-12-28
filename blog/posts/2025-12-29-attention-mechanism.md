@@ -422,7 +422,6 @@ $$Q = E W_Q = K = E W_K = V = E W_V = \begin{bmatrix}
 ### Step 4: Attention scores
 
 Attention is computed with the formula which can be found in [original attention article](https://arxiv.org/abs/1706.03762):
-:
 
 $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 

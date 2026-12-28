@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 DEFAULT_LANGUAGE = 'en'
 
@@ -8,14 +8,14 @@ def format_date(date_obj, lang='en'):
     if not date_obj:
         return ''
 
-    # Ensure we have a datetime object
+    # Ensure we have a date object (datetime is a subclass of date)
     if isinstance(date_obj, str):
         try:
             date_obj = datetime.strptime(date_obj, '%Y-%m-%d')
         except (ValueError, TypeError):
             return date_obj
 
-    if not isinstance(date_obj, datetime):
+    if not isinstance(date_obj, date):
         return str(date_obj)
 
     # Polish month names
@@ -28,22 +28,16 @@ def format_date(date_obj, lang='en'):
     if lang == 'pl':
         return f"{date_obj.day} {polish_months[date_obj.month]} {date_obj.year}"
     else:
-        return date_obj.strftime('%B %d, %Y')
+        return f"{date_obj:%B} {date_obj.day}, {date_obj.year}"
 
 
 translations = {
     'pl': {
         'title': 'Marcin Piotrowski - Software Engineer',
+        'description': 'Marcin Piotrowski, Software Engineer (Java). Doświadczenie, projekty i blog o programowaniu oraz AI.',
         'about_me': 'O mnie',
-        'about_me_content': 'Posiadam ponad 3 lata komercyjnego doświadczenia w wytwarzaniu oprogramowania z czego '
-                            'dwa lata w języku Java. Większość czasu spędziłem nad pracą w dużych projektach '
-                            'dotyczących ceł i podatków dla duńskiego sektora publicznego. Posiadałem szeroki zakres '
-                            'obowiązków, od tworzenia testów automatycznych, implementacji nowych funkcjonalności i '
-                            'wdrożeń po przygotowywanie kontraktów. Ukończyłem studia magisterskie z informatyki na '
-                            'Wydziale Elektroniki i Technik Informacyjnych Politechniki Warszawskiej.',
         'projects': 'Projekty',
         'blog': 'Blog',
-        'my_projects': 'Lista moich projektów.',
         'read_more': 'Czytaj więcej',
         'back_to_blog': 'Powrót do bloga',
         'no_posts': 'Brak postów na blogu.',
@@ -56,16 +50,10 @@ translations = {
     },
     'en': {
         'title': 'Marcin Piotrowski - Software Engineer',
+        'description': 'Marcin Piotrowski, Software Engineer (Java). Experience, projects and a blog about programming and AI.',
         'about_me': 'About Me',
-        'about_me_content': "I have over three years of commercial experience in software development, including two "
-                            "years in Java. I spent most of my time working on large projects related to customs and "
-                            "taxes for the Danish public sector. I had a wide range of responsibilities, "
-                            "from creating automated tests and implementing new features to deployments and preparing "
-                            "contracts. I hold a master's degree in computer science from the Faculty of Electronics "
-                            "and Information Technology at the Warsaw University of Technology.",
         'projects': 'Projects',
         'blog': 'Blog',
-        'my_projects': 'List of my projects.',
         'read_more': 'Read more',
         'back_to_blog': 'Back to blog',
         'no_posts': 'No posts yet.',

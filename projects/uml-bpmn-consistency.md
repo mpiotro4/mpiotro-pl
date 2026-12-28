@@ -280,6 +280,7 @@ We wszystkich czterech scenariuszach narzędzie poprawnie zidentyfikowało braki
 ## Ograniczenia
 
 Narzędzie w obecnej wersji ma kilka uproszczeń:
+
 - Obsługuje tylko podstawowe elementy BPMN (zdarzenie startowe/końcowe, bramka XOR, przepływ sekwencyjny)
 - Procesy wejściowe nie mogą zawierać podziału na baseny i tory — nie rozróżnia też typów zadań
 - Zgodność kroków opiera się na identyczności nazw (bez analizy semantycznej)

@@ -83,6 +83,7 @@ Istnieje kilka typów Service:
 W Kubernetesie aplikacja powinna być oddzielona od konfiguracji. Do tego celu służy **ConfigMap** - obiekt K8S służący do przechowywania danych konfiguracyjnych w formie par _klucz-wartość_.
 
 Przykładowe zastosowania:
+
 * ustawienie portu aplikacji
 * nazwy środowisk (`dev`, `stage`, `prod`)
 * teksty komunikatów
@@ -408,6 +409,7 @@ There are several types of Service:
 In Kubernetes, application configuration should be separated from the application itself. This is the purpose of a **ConfigMap** — a K8S object used to store configuration data as _key-value_ pairs.
 
 Common use cases:
+
 * setting the application port
 * environment names (`dev`, `stage`, `prod`)
 * message texts

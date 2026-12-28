@@ -5,30 +5,6 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Generic Cards
-.card {
-    @include card;
-    max-width: 320px;
-    transition: transform $transition-default, box-shadow $transition-default, border-color $transition-default;
-
-    &:hover {
-        transform: translateY(-2px);
-        box-shadow: $shadow-hover;
-        border-color: $color-border-light;
-    }
-
-    &-content {
-        text-align: justify;
-        font-size: 16px;
-        color: $color-text-bright;
-        line-height: 1.7;
-    }
-
-    &-container {
-        @include flex-center;
-    }
-}
-
 // Article
 article {
     padding: 32px 0;
@@ -63,41 +39,4 @@ article {
         padding: 12px 0;
         color: $color-text-bright;
     }
-}
-
-img.left {
-    float: left;
-    margin: 0 16px 12px 0;
-    padding: 8px;
-    border-radius: $radius-l;
-    box-shadow: $shadow-default;
-}
-
-// PDF Container
-.pdf-container {
-    position: relative;
-    width: 80%;
-    height: 80vh;
-    margin: 0 auto;
-    padding: 16px;
-    background-color: rgba(245, 245, 245, 0.95);
-    border: 1px solid $color-border-subtle;
-    border-radius: $radius-l;
-    box-shadow: $shadow-default;
-    overflow: hidden;
-
-    @include mobile {
-        width: 100%;
-        height: 100vh;
-        padding: 8px;
-    }
-}
-
-.responsive-iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    border-radius: $radius-m;
 }
