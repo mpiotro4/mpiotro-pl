@@ -6,6 +6,13 @@ author: "Marcin Piotrowski"
 tags: ["NLP", "transformers", "attention", "deep learning", "LLM"]
 description_pl: "Kompletny przykład obliczeniowy mechanizmu attention z artykułu „Attention is All You Need” — od embeddingów, przez macierze Q, K, V i maskę przyczynową, po rozkład prawdopodobieństwa następnego tokenu."
 description_en: "A complete computational example of the attention mechanism from 'Attention is All You Need' — from embeddings through Q, K, V and the causal mask to the next-token distribution."
+cover: |-
+  Attention(Q, K, V) =
+      softmax(QKᵀ / √dₖ) · V
+
+  Q = E·W_Q
+  K = E·W_K
+  V = E·W_V
 ---
 
 ## PL

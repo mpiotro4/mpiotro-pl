@@ -6,6 +6,13 @@ author: "Marcin Piotrowski"
 tags: ["deep learning", "backpropagation", "gradient descent", "neural networks"]
 description_pl: "Szczegółowy przykład obliczeniowy backpropagation z ręcznymi obliczeniami. Od forward pass przez backward pass aż po krok optymalizatora."
 description_en: "A detailed computational example of backpropagation with manual calculations. From forward pass through backward pass to the optimizer step."
+cover: |-
+  a ──┐
+      ├──[×]── d ──┐
+  b ──┘            ├──[+]── e ──[^2]── L
+               c ──┘
+
+  ∂L/∂a = -24.0   ∂L/∂b = 16.0
 ---
 
 ## PL

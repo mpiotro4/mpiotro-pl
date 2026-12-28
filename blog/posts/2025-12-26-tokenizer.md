@@ -7,6 +7,12 @@ author: "Marcin Piotrowski"
 tags: ["NLP", "tokenization", "transformers", "LLM", "BERT", "GPT"]
 description_pl: "Praktyczny przewodnik po tokenizerach w dużych modelach językowych. Porównanie BERT, GPT-4, GPT-2, T5, StarCoder i XLM-RoBERTa na przykładach wielojęzycznych oraz budowa własnego tokenizera od podstaw."
 description_en: "A practical guide to tokenizers in large language models. Comparison of BERT, GPT-4, GPT-2, T5, StarCoder and XLM-RoBERTa with multilingual examples, plus building your own tokenizer from scratch."
+cover: |-
+  >>> tok = AutoTokenizer \
+  ...   .from_pretrained(
+  ...   "bert-base-cased")
+  >>> tok("Hello world!").input_ids
+  [101, 8667, 1362, 106, 102]
 ---
 
 ## PL

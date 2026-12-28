@@ -1,4 +1,6 @@
 from pathlib import Path
+import re
+
 import frontmatter
 
 from app.utils import date_sort_key, parse_multilingual_content
@@ -37,7 +39,11 @@ def parse_blog_post(filepath):
         'description_pl': post.get('description_pl', ''),
         'description_en': post.get('description_en', ''),
         'content_pl': content_pl,
-        'content_en': content_en
+        'content_en': content_en,
+        'image': post.get('image', ''),
+        # Text shown in the card window when the post has no image
+        'cover': post.get('cover', ''),
+        'window_title': re.sub(r'^\d{4}-\d{2}-\d{2}-', '', slug),
     }
 
 
