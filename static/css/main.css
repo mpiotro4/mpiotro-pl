@@ -978,6 +978,29 @@ img.left {
   overflow: hidden;
 }
 
+.window-code {
+  min-height: 160px;
+  padding: 14px 16px;
+  overflow: hidden;
+  white-space: pre;
+  text-align: left;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .window-code {
+    padding: 10px;
+    font-size: 9px;
+  }
+}
+@media (max-width: 600px) {
+  .window-code {
+    font-size: 11px;
+  }
+}
+
 .post-meta {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.7);
