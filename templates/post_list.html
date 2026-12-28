@@ -7,7 +7,7 @@
     {% if items %}
     <div class="post-list">
         {% for item in items %}
-        <article class="post-card{% if item.image %} has-image{% endif %}">
+        <article class="post-card{% if item.image or item.cover %} has-image{% endif %}">
             <div class="post-card-content">
                 <h2>
                     <a href="{{ url_for(item_endpoint, slug=item.slug) }}">
@@ -54,17 +54,21 @@
                     {{ translations['read_more'] }} →
                 </a>
             </div>
-            {% if item.image %}
+            {% if item.image or item.cover %}
             <a href="{{ url_for(item_endpoint, slug=item.slug) }}" class="post-card-image" tabindex="-1">
                 <span class="window-bar" aria-hidden="true">
                     <span class="window-dot"></span>
                     <span class="window-dot"></span>
                     <span class="window-dot"></span>
-                    <span class="window-title">~/{{ item.slug }}</span>
+                    <span class="window-title">~/{{ item.window_title or item.slug }}</span>
                 </span>
+                {% if item.image %}
                 <span class="window-screen">
                     <img src="{{ item.image | static_url }}" alt="{{ localize(item, 'title', lang) }}" loading="lazy">
                 </span>
+                {% else %}
+                <span class="window-screen window-code" aria-hidden="true">{{ item.cover }}</span>
+                {% endif %}
             </a>
             {% endif %}
         </article>

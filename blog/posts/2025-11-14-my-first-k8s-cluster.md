@@ -6,6 +6,13 @@ author: "Marcin Piotrowski"
 tags: ["Kubernetes", "DevOps", "K8s", "Deployment", "Service", "ConfigMap"]
 description_pl: Pierwszy wpis z serii o Kubernetesie – stworzenie prostego klastra od zera.
 description_en: First post in the Kubernetes series – building a simple cluster from scratch.
+cover: |-
+  $ kubectl get nodes
+  NAME       STATUS   VERSION
+  pf30xeyh   Ready    v1.31.4+k3s1
+
+  $ curl localhost:8082/api/hello
+  {"message":"Hello World"}
 ---
 
 ## PL

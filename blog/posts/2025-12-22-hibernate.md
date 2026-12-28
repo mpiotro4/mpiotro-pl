@@ -7,6 +7,13 @@ author: "Marcin Piotrowski"
 tags: ["java", "hibernate", "jpa", "orm", "database"]
 description_pl: "Kompleksowe wyjaśnienie ekosystemu ORM w Javie - czym są JPA, Hibernate, EntityManager, Session, JPQL, HQL i Criteria API oraz jak się do siebie mają."
 description_en: "Comprehensive explanation of Java ORM ecosystem - what are JPA, Hibernate, EntityManager, Session, JPQL, HQL and Criteria API and how they relate to each other."
+cover: |-
+  @Entity
+  public class Person {
+      @Id
+      private Long id;
+      private String firstName;
+  }
 ---
 
 ## PL

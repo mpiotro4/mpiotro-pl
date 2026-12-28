@@ -157,6 +157,28 @@
     overflow: hidden;
 }
 
+// Text cover for posts without an image
+.window-code {
+    min-height: 160px;
+    padding: 14px 16px;
+    overflow: hidden;
+    white-space: pre;
+    text-align: left;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: $color-text-dim;
+
+    @include tablet {
+        padding: 10px;
+        font-size: 9px;
+    }
+
+    @include mobile {
+        font-size: 11px;
+    }
+}
+
 .post-meta {
     font-size: 14px;
     color: $color-text-dim;
