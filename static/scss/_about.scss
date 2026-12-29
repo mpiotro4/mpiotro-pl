@@ -98,6 +98,10 @@
     color: $color-text-bright;
     margin: 0 0 20px;
     text-align: justify;
+
+    @include mobile {
+        text-align: left;
+    }
 }
 
 .about-contact {
@@ -405,6 +409,10 @@
     color: $color-text-bright;
     margin: 0;
     text-align: justify;
+
+    @include mobile {
+        text-align: left;
+    }
 
     strong {
         color: $color-text;

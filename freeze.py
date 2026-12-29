@@ -45,9 +45,12 @@ freezer = Freezer(app)
 def site_urls():
     yield 'not_found_page', {}
     yield 'not_found_page_pl', {}
+    yield 'main.sitemap', {}
+    yield 'main.robots', {}
     for lang in LANGUAGES:
         yield 'main.index', {'lang': lang}
         yield 'blog.index', {'lang': lang}
+        yield 'blog.feed', {'lang': lang}
         yield 'projects.index', {'lang': lang}
         for post in get_all_posts():
             yield 'blog.post', {'lang': lang, 'slug': post['slug']}

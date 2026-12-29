@@ -513,6 +513,11 @@ article p {
   padding: 12px 0;
   color: rgba(255, 255, 255, 0.9);
 }
+@media (max-width: 600px) {
+  article p {
+    text-align: left;
+  }
+}
 
 .post-list {
   margin: 32px 0;
@@ -886,7 +891,7 @@ article p {
 .read-more-link {
   display: inline-block;
   margin-top: 10px;
-  color: rgb(100, 124, 100);
+  color: rgb(145, 170, 145);
   text-decoration: none;
   font-weight: 600;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -957,7 +962,7 @@ article p {
   font-size: 28px;
   font-weight: bold;
   margin: 25px 0 12px;
-  color: rgb(100, 124, 100);
+  color: rgb(145, 170, 145);
   line-height: 1.3;
 }
 @media (max-width: 600px) {
@@ -1086,12 +1091,12 @@ article p {
   margin: 24px 0;
 }
 .post-content a {
-  color: rgb(100, 124, 100);
+  color: rgb(145, 170, 145);
   text-decoration: underline;
   transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .post-content a:hover {
-  color: rgb(100, 124, 100);
+  color: rgb(145, 170, 145);
   filter: brightness(1.3);
 }
 .post-content img {
@@ -1107,7 +1112,7 @@ article p {
 }
 
 .back-link {
-  color: rgb(100, 124, 100);
+  color: rgb(145, 170, 145);
   text-decoration: none;
   font-weight: bold;
   transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1219,6 +1224,11 @@ article p {
   color: rgba(255, 255, 255, 0.9);
   margin: 0 0 20px;
   text-align: justify;
+}
+@media (max-width: 600px) {
+  .about-text {
+    text-align: left;
+  }
 }
 
 .about-contact {
@@ -1514,6 +1524,11 @@ article p {
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
   text-align: justify;
+}
+@media (max-width: 600px) {
+  .about-timeline-desc {
+    text-align: left;
+  }
 }
 .about-timeline-desc strong {
   color: whitesmoke;
