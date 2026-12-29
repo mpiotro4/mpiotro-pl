@@ -38,7 +38,6 @@
     </div>
 </header>
 <div class="site-nav">
-<button type="button" class="hamburger" aria-expanded="false" aria-controls="menu">☰ Menu</button>
 <nav id="menu">
     <a class="menu {% if request.endpoint == 'main.index' %}active{% endif %} first"
        href="{{ url_for('main.index') }}">{{ translations['about_me'] }}</a>
@@ -78,12 +77,6 @@
     <a id="email-link" class="js-mail" href="#" rel="nofollow" data-e="bW9jLmtvb2x0dW9ANG9ydG9pcG0="></a>
 </footer>
 <script>
-    const menuButton = document.querySelector('.hamburger');
-    menuButton.addEventListener('click', function () {
-        const open = document.querySelector('nav').classList.toggle('active');
-        menuButton.setAttribute('aria-expanded', open);
-    });
-
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.js-mail').forEach(function (el) {
             const addr = atob(el.dataset.e).split('').reverse().join('');

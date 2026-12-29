@@ -5,7 +5,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Wraps the menu button and the menu so both stay on screen while scrolling
+// Keeps the menu on screen while scrolling
 .site-nav {
     position: sticky;
     top: 0;
@@ -23,21 +23,11 @@ nav {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
     @include mobile {
-        display: none;
-        flex-direction: column;
+        display: flex;
+        justify-content: center;
         align-items: center;
-        background: linear-gradient(180deg, rgba(100, 124, 100, 0.98) 0%, rgba(80, 104, 80, 0.98) 100%);
-        width: 100%;
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-        border-radius: 0;
-        max-height: calc(100vh - 52px);
-        overflow-y: auto;
-
-        &.active {
-            display: flex;
-        }
+        gap: 4px;
+        padding: 4px 8px;
     }
 }
 
@@ -78,18 +68,14 @@ div.menu {
     }
 
     @include mobile {
-        width: 100%;
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        text-align: center;
         margin: 0;
+        padding: 12px;
+        font-size: 15px;
+        letter-spacing: 0;
+        white-space: nowrap;
 
         &::before {
             display: none;
-        }
-
-        &.first {
-            border-left: none;
         }
     }
 
@@ -104,10 +90,6 @@ div.menu {
         background: rgba(255, 255, 255, 0.9);
         border-radius: 1px;
         transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-        @include mobile {
-            display: none;
-        }
     }
 
     &:hover {
@@ -137,41 +119,11 @@ div.menu {
     }
 }
 
-// Hamburger menu
-.hamburger {
-    display: none;
-
-    @include mobile {
-        display: block;
-        cursor: pointer;
-        padding: 12px;
-        border: none;
-        font-family: inherit;
-        background: linear-gradient(135deg, rgba(100, 124, 100, 0.95) 0%, rgba(80, 104, 80, 0.95) 100%);
-        text-align: center;
-        width: 100%;
-        font-size: 18px;
-        font-weight: 500;
-        letter-spacing: 1px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        transition: background $transition-default;
-
-        &:active {
-            background: linear-gradient(135deg, rgba(80, 104, 80, 0.95) 0%, rgba(60, 84, 60, 0.95) 100%);
-        }
-    }
-}
-
 .language-selector {
     display: inline-flex;
     align-items: center;
     margin-left: auto;
     margin-right: 16px;
-
-    @include mobile {
-        margin-left: 0;
-        margin-right: 0;
-    }
 
     .language-toggle {
         display: inline-flex;
@@ -208,12 +160,15 @@ div.menu {
         }
 
         @include mobile {
-            padding: 12px 20px;
-            font-size: 16px;
-
-            .flag-icon {
-                width: 22px;
-            }
+            padding: 10px 12px;
         }
+    }
+}
+
+// Needs the element name to outrank the mobile `div.menu` spacing
+@include mobile {
+    div.language-selector {
+        margin: 0 0 0 8px;
+        padding: 0;
     }
 }
