@@ -5,6 +5,8 @@
 // Colors
 $color-primary: rgb(100, 124, 100);
 $color-primary-light: rgb(130, 154, 130);
+// Lighter green for text: the primary is too dark to read on the background
+$color-primary-text: rgb(145, 170, 145);
 $color-primary-glow: rgba(100, 124, 100, 0.4);
 $color-accent: rgb(120, 160, 140);
 $color-bg-dark: #191d21;

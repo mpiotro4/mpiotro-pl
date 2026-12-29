@@ -38,5 +38,9 @@ article {
         font-size: 17px;
         padding: 12px 0;
         color: $color-text-bright;
+
+        @include mobile {
+            text-align: left;
+        }
     }
 }
