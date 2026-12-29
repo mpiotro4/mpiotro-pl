@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, url_for, abort
+from flask import Blueprint, Response, render_template, url_for, abort
 
 from app.translations import translations, format_date
 from app.utils import render_markdown
@@ -26,6 +26,14 @@ def index(lang):
         section_title=translations[lang]['blog'],
         empty_message=translations[lang]['no_posts'],
     )
+
+
+@blog_bp.route('/feed.xml', defaults={'lang': 'en'})
+@blog_bp.route('/pl/feed.xml', defaults={'lang': 'pl'})
+def feed(lang):
+    """RSS feed of blog posts"""
+    xml = render_template('feed.xml', translations=translations[lang], items=get_all_posts())
+    return Response(xml, mimetype='application/xml')
 
 
 @blog_bp.route('/blog/<slug>/', defaults={'lang': 'en'})

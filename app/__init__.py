@@ -1,5 +1,7 @@
 import os
 import re
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from flask import Flask, g, render_template, request, url_for
 from app.translations import DEFAULT_LANGUAGE, translations
 from app.utils import prism_components
@@ -14,6 +16,7 @@ LANG_AWARE_ENDPOINTS = {
     'main.index',
     'blog.index',
     'blog.post',
+    'blog.feed',
     'projects.index',
     'projects.project',
 }
@@ -98,6 +101,11 @@ def create_app():
             lambda m: f'{m.group(1)}="{url_for("static", filename=m.group(2))}"',
             html or '',
         )
+
+    @app.template_filter('rfc822')
+    def rfc822(day):
+        """Format a post date the way RSS expects it."""
+        return format_datetime(datetime(day.year, day.month, day.day, tzinfo=timezone.utc))
 
     @app.template_filter('static_url')
     def static_url(path):

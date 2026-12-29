@@ -20,6 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     {% endif %}
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+    <link rel="alternate" type="application/rss+xml" title="Marcin Piotrowski - Blog"
+          href="{{ url_for('blog.feed', lang=current_lang) }}">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
@@ -70,6 +72,8 @@
     <a href="https://github.com/mpiotro4" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a> &nbsp;&nbsp;&nbsp;&nbsp;
     <a href="https://www.linkedin.com/in/marcin-piotrowski-a0b7951a3/" target="_blank" rel="noopener noreferrer"
        aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="{{ url_for('blog.feed', lang=current_lang) }}" aria-label="RSS" title="RSS"><i class="fa fa-rss" aria-hidden="true"></i></a>
     &nbsp;&nbsp;&nbsp;&nbsp;
     <a id="email-link" class="js-mail" href="#" rel="nofollow" data-e="bW9jLmtvb2x0dW9ANG9ydG9pcG0="></a>
 </footer>

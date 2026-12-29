@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>Marcin Piotrowski - {{ translations['blog'] }}</title>
+    <link>{{ config.SITE_URL }}{{ url_for('blog.index') }}</link>
+    <description>{{ translations['description'] }}</description>
+    <language>{{ current_lang }}</language>
+    <atom:link href="{{ config.SITE_URL }}{{ url_for('blog.feed') }}" rel="self" type="application/rss+xml"/>
+    {% for item in items %}
+    <item>
+        <title>{{ localize(item, 'title', current_lang) }}</title>
+        <link>{{ config.SITE_URL }}{{ url_for('blog.post', slug=item.slug) }}</link>
+        <guid>{{ config.SITE_URL }}{{ url_for('blog.post', slug=item.slug) }}</guid>
+        {% if item.date %}<pubDate>{{ item.date | rfc822 }}</pubDate>{% endif %}
+        <description>{{ localize(item, 'description', current_lang) }}</description>
+    </item>
+    {% endfor %}
+</channel>
+</rss>
